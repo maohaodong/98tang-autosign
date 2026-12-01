@@ -3,17 +3,15 @@
 name: 98tang Auto Sign-in
 
 on:
-  schedule:
-    # 每天北京时间0:00执行 (UTC+8 = UTC+0-8, 所以0点对应UTC 16点)
-    # 注意：schedule 只在默认分支(main)上运行
-    - cron: '0 23 * * *'   # 北京时间 0:00
+  # 定时触发已移除，改由外部定时器通过 GitHub API 调用 workflow_dispatch
+  # 好处：时间精准、不会被 GitHub 高负载丢弃、API 调用算仓库活动可绕开 60 天禁用
   workflow_dispatch:
-    # 允许手动触发 - 可在任何分支运行
+    # 外部 API / 手动触发（在 main 分支运行）
   push:
-    # 当推送到main分支时触发（develop分支不会自动运行）
+    # 推送到 main 时触发（可用于验证配置是否生效）
     branches: [ main ]
   pull_request:
-    # 当创建PR到指定分支时触发（可选，用于测试）
+    # 创建 PR 到 main 时触发（可选，用于测试）
     branches: [ main ]
 
 jobs:
