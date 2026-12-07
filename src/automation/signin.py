@@ -58,6 +58,7 @@ class SignInManager:
                 "a[href*='agecheck']",
                 "//a[contains(text(), '满18岁')]",
                 "//a[contains(text(), '请点此进入')]",
+                "//div[contains(text(), '确认访问')]",
             ]
 
             age_link = self.element_finder.find_by_selectors(age_selectors, timeout=3)
